@@ -1,0 +1,20 @@
+{
+  "name": "nuxt-apollo-tags",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@vue/apollo-composable": "^4.2.2",
+    "nuxt": "^4.4.5"
+  },
+  "devDependencies": {
+    "@nuxtjs/apollo": "^5.0.0-alpha.16",
+    "@nuxtjs/tailwindcss": "^6.14.0"
+  }
+}
