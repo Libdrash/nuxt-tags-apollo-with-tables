@@ -1,75 +1,63 @@
-# Nuxt Minimal Starter
+# nuxt-tags-apollo-with-tables
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Учебный `Nuxt 4` проект про `Apollo Client`, `SSR`, `cache-first` UI и CRUD по тегам через `GraphQL`.
 
-## Setup
+## Что это за проект
 
-Make sure to install dependencies:
+Приложение показывает, как собрать UI поверх `Apollo cache`, а не поверх локальных `ref`:
+
+- список тегов с пагинацией через `useQuery` и `fetchMore`
+- создание, редактирование и удаление тегов через `useMutation`
+- обновление UI без ручного `refetch` за счет явной работы с cache
+- отдельные страницы-шпаргалки с выводами по `Nuxt + Apollo`
+
+## Стек
+
+- `Nuxt 4`
+- `@nuxtjs/apollo`
+- `@vue/apollo-composable`
+- `Tailwind CSS`
+- внешний `GraphQL` backend на `http://localhost:4000/graphql`
+
+## Быстрый старт
+
+1. Установить зависимости:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+2. Убедиться, что доступен backend `GraphQL` на `http://localhost:4000/graphql`.
 
-Start the development server on `http://localhost:3000`:
+3. Запустить dev-сервер:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
-
-Build the application for production:
+Если `3000` уже занят, можно запустить на другом порту:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run dev -- --port 3001
 ```
 
-Locally preview production build:
+## Где смотреть документацию
 
-```bash
-# npm
-npm run preview
+- [docs/overview.md](docs/overview.md) — краткий обзор проекта
+- [docs/run.md](docs/run.md) — как запустить проект локально
+- [docs/architecture.md](docs/architecture.md) — структура и архитектурные решения
+- [docs/wiki-project-page.md](docs/wiki-project-page.md) — готовая короткая страница для `Wiki.js`
 
-# pnpm
-pnpm preview
+## Основные маршруты
 
-# yarn
-yarn preview
+- `/` — главная страница со списком тегов и метриками
+- `/tags` — отдельный каталог тегов
+- `/create` — создание нового тега
+- `/tags/:id` — просмотр тега
+- `/tags/:id/edit` — редактирование тега
+- `/useful-info` — таблицы-шпаргалки по Apollo и Nuxt
+- `/about` — summary по проекту и выводы
 
-# bun
-bun run preview
-```
+## Что важно помнить
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Источник правды для запуска и структуры проекта лучше держать в репозитории рядом с кодом. В `Wiki.js` имеет смысл выносить короткую страницу проекта со ссылками и сокращенной инструкцией.
